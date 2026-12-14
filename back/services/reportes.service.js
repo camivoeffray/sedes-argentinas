@@ -25,7 +25,9 @@ export async function guardarReporte(datos, email) {
     }
     const reporte = {
         usuarioId: usuario._id,
+        usuarioNombre: usuario.username,
         sedeId: sede._id,
+        sedeNombre: sede.nombre,
         campo: datos.campo,
         descripcion: datos.descripcion,
         valorPropuesto: datos.valorPropuesto,
@@ -41,17 +43,6 @@ export async function getReportes() {
     const reportes = await db.collection("reportes")
         .find({ eliminado: { $ne: true } })
         .toArray()
-    for (const reporte of reportes) {
-        const sede = await db.collection("sedes").findOne({
-            _id: reporte.sedeId
-        })
-        const usuario = await db.collection("usuarios").findOne({
-            _id: reporte.usuarioId
-        })
-
-        reporte.usuarioNombre = usuario?.username || "Usuario no disponible"
-        reporte.sedeNombre = sede?.nombre || "Sede no disponible"
-    }
 
     return reportes
 }
@@ -61,17 +52,11 @@ export async function getReportesByUsuario(email) {
     if (!usuario) {
         return null
     }
+
     const reportes = await db.collection("reportes").find({
         usuarioId: usuario._id,
         eliminado: { $ne: true }
     }).toArray()
-    for (const reporte of reportes) {
-        const sede = await db.collection("sedes").findOne({
-            _id: reporte.sedeId
-        })
-
-        reporte.sedeNombre = sede?.nombre || "Sede no disponible"
-    }
 
     return reportes
 }
@@ -155,7 +140,6 @@ export async function getReporteById(id, email) {
     if (!ObjectId.isValid(id)) {
         return null
     }
-
     const usuario = await db.collection("usuarios").findOne({ email })
     if (!usuario) {
         return null
@@ -165,15 +149,6 @@ export async function getReporteById(id, email) {
         usuarioId: usuario._id,
         eliminado: { $ne: true }
     })
-
-    if (reporte) {
-        const sede = await db.collection("sedes").findOne({
-            _id: reporte.sedeId
-        })
-
-        reporte.sedeNombre = sede?.nombre || "Sede no disponible"
-    }
-
     return reporte
 }
 
@@ -185,18 +160,5 @@ export async function getReporteAdminById(id) {
         _id: new ObjectId(id),
         eliminado: { $ne: true }
     })
-    if (!reporte) {
-        return null
-    }
-    const sede = await db.collection("sedes").findOne({
-        _id: reporte.sedeId
-    })
-    reporte.sedeNombre = sede?.nombre || "Sede no disponible"
-    const usuario = await db.collection("usuarios").findOne({
-        _id: reporte.usuarioId
-    })
-
-    reporte.usuarioNombre = usuario?.username || "Usuario no disponible"
-
     return reporte
 }
