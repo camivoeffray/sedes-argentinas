@@ -1,5 +1,5 @@
 export function call(uri, method = "GET", body = undefined) {
-    return fetch("http://localhost:3333/api" + uri, {
+    return fetch(import.meta.env.VITE_API_URL + uri, {
         method: method,
         headers: {
             "Content-Type": "application/json",
