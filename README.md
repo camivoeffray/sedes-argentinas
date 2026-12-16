@@ -82,5 +82,5 @@ Para probar las funcionalidades de la aplicación se pueden utilizar las siguien
 | Usuario | usuario@example.com | Prueba123@ |
 | Usuario | juan@perez.com | Prueba123@ |
 
-El administrador puede gestionar países y sedes, además de revisar y resolver reportes.
+El administrador puede gestionar países, sedes y usuarios, además de revisar y resolver reportes.
 El usuario puede consultar las sedes, enviar reportes y gestionar sus propios reportes.
