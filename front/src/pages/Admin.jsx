@@ -53,6 +53,22 @@ export default function Admin() {
                         </div>
                     </div>
                 </article>
+
+                <article className="col-md-4">
+                    <div className="card h-100 shadow-sm">
+                        <div className="card-body">
+                            <i className="bi bi-people fs-2" aria-hidden="true"></i>
+                            <h2 className="h5 mt-3">Gestionar usuarios</h2>
+                            <p className="card-text">
+                                Creá, consultá, editá o eliminá usuarios del sistema.
+                            </p>
+                            <Link to="/admin/usuarios" className="btn btn-primary">
+                                Ver usuarios
+                            </Link>
+                        </div>
+                    </div>
+                </article>
+
             </section>
         </main>
     )

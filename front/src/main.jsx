@@ -36,6 +36,11 @@ import NuevaSede from "./pages/sedes/NuevaSede.jsx"
 import EditarSede from "./pages/sedes/EditarSede.jsx"
 import EliminarSede from "./pages/sedes/EliminarSede.jsx"
 import NotFound from "./pages/NotFound.jsx"
+import GestionUsuarios from "./pages/usuarios/GestionUsuarios.jsx"
+import NuevoUsuario from "./pages/usuarios/NuevoUsuario.jsx"
+import DetalleUsuario from "./pages/usuarios/DetalleUsuario.jsx"
+import EditarUsuario from "./pages/usuarios/EditarUsuario.jsx"
+import EliminarUsuario from "./pages/usuarios/EliminarUsuario.jsx"
 
 const router = createBrowserRouter([
   {
@@ -206,6 +211,51 @@ const router = createBrowserRouter([
         element: (
             <ProtectedRoute
                 element={<EliminarSede />}
+                rol={["admin"]}
+            />
+        )
+      },
+      {
+        path: "/admin/usuarios",
+        element: (
+            <ProtectedRoute
+                element={<GestionUsuarios />}
+                rol={["admin"]}
+            />
+        )
+      },
+      {
+        path: "/admin/usuarios/nuevo",
+        element: (
+            <ProtectedRoute
+                element={<NuevoUsuario />}
+                rol={["admin"]}
+            />
+        )
+      },
+      {
+        path: "/admin/usuarios/:id",
+        element: (
+            <ProtectedRoute
+                element={<DetalleUsuario />}
+                rol={["admin"]}
+            />
+        )
+      },
+      {
+        path: "/admin/usuarios/editar/:id",
+        element: (
+            <ProtectedRoute
+                element={<EditarUsuario />}
+                rol={["admin"]}
+            />
+        )
+      },
+      {
+        path: "/admin/usuarios/eliminar/:id",
+        element: (
+            <ProtectedRoute
+                element={<EliminarUsuario />}
                 rol={["admin"]}
             />
         )
